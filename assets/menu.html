@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>menu</title>
+<style>
+  html, body { margin: 0; }
+  body {
+    width: 760px; height: 600px; overflow: hidden;
+    font: 13px/1 -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+    background: linear-gradient(160deg, #f6a04d 0%, #e2574c 100%);
+    position: relative; color: #1d1d1f;
+  }
+  .bar {
+    position: absolute; top: 0; left: 0; right: 0; height: 30px;
+    background: rgba(255,255,255,.55);
+    display: flex; justify-content: flex-end; align-items: center; gap: 18px; padding: 0 16px;
+    font-size: 13px; font-weight: 500;
+  }
+  .bar .ico { width: 20px; height: 18px; }
+  .bar .on { background: rgba(0,0,0,.12); border-radius: 5px; padding: 3px 7px; display: flex; }
+  .menu {
+    position: absolute; top: 36px; right: 70px; width: 400px;
+    background: rgba(246,246,246,.97); border-radius: 10px; padding: 5px;
+    box-shadow: 0 0 0 .5px rgba(0,0,0,.2), 0 18px 50px rgba(0,0,0,.35);
+  }
+  .row { height: 24px; display: flex; align-items: center; padding: 0 10px 0 24px; border-radius: 5px; position: relative; white-space: nowrap; }
+  .row.dim { color: #8a8a8e; padding-left: 10px; }
+  .row.check::before { content: "✓"; position: absolute; left: 9px; font-weight: 600; }
+  .row.arrow::after { content: "›"; position: absolute; right: 10px; color: #8a8a8e; font-size: 16px; }
+  .row .key { margin-left: auto; color: #8a8a8e; }
+  .sep { height: 1px; background: rgba(0,0,0,.1); margin: 5px 10px; }
+  .session { display: flex; align-items: center; gap: 9px; padding: 5px 10px; border-radius: 5px; }
+  .session.hi { background: #2f7bf6; color: #fff; }
+  .session.hi small { color: rgba(255,255,255,.85); }
+  .session b { font-weight: 400; display: block; margin-bottom: 2px; }
+  .session small { font-size: 11px; line-height: 1.35; color: #8a8a8e; display: block; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; }
+  .dot.ok { background: #34c759; }
+  .dot.skip { background: none; border: 1.5px solid #8a8a8e; color: #8a8a8e; width: 13px; height: 13px; }
+  .dot.warn { background: #ff9500; }
+  .note { position: absolute; left: 24px; bottom: 20px; color: rgba(255,255,255,.95); font-size: 12px; line-height: 1.6; }
+</style>
+<div class="bar">
+  <span class="on"><svg class="ico" viewBox="0 0 26 24" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"><circle cx="13" cy="10" r="2.2" fill="#1d1d1f" stroke="none"/><path d="M13 12.5V21"/><path d="M8.6 5.6a6.2 6.2 0 0 0 0 8.8"/><path d="M17.4 5.6a6.2 6.2 0 0 1 0 8.8"/><path d="M5.3 2.6a10.6 10.6 0 0 0 0 14.8"/><path d="M20.7 2.6a10.6 10.6 0 0 1 0 14.8"/><path d="M4.5 22.5L21.5 1.5" stroke="#f1f1f1" stroke-width="4.5"/><path d="M4.5 22.5L21.5 1.5"/></svg></span>
+  <span>周四 09:41</span>
+</div>
+<div class="menu">
+  <div class="row dim">待命：Claude 下次重启后会自动恢复</div>
+  <div class="row dim">上次：今天 08:08，3/4 个开启，1 个没成功</div>
+  <div class="sep"></div>
+  <div class="row dim">置顶的 session（点一下在 Claude 里打开）</div>
+  <div class="session hi"><span class="dot ok">✓</span><span><b>整理旅行照片</b><small>已开启</small></span></div>
+  <div class="session"><span class="dot ok">✓</span><span><b>博客改版</b><small>本来就开着</small></span></div>
+  <div class="session"><span class="dot skip">–</span><span><b>路上想到的点子</b><small>从手机开的 session，Remote Control 一直开着，不用处理</small></span></div>
+  <div class="session"><span class="dot warn">!</span><span><b>记账脚本</b><small>界面上没有 Remote Control 开关（可能开在单独的窗口里，或被对话框挡住）</small></span></div>
+  <div class="sep"></div>
+  <div class="row">只重试没成功的 1 个</div>
+  <div class="row">现在恢复一次</div>
+  <div class="row">暂停自动恢复</div>
+  <div class="row check">登录时自动启动</div>
+  <div class="row arrow">更多</div>
+  <div class="sep"></div>
+  <div class="row">退出 RC Keeper<span class="key">⌘Q</span></div>
+</div>
+<div class="note">菜单示意图，按程序里的菜单内容绘制，不是截图。<br>session 名字是编的。</div>
+</html>
